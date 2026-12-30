@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Новый проект — Портфолио разработчика{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="content-card p-4 p-md-5 rounded-4 shadow-sm border">
+            <h1 class="h3 fw-bold mb-4">Добавить проект в портфолио</h1>
+
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Название проекта *</label>
+                    <input type="text" class="form-control" id="title" name="title" placeholder="Например: Интернет-магазин или Telegram-бот" value="{{ request.form.get('title', '') }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="category" class="form-label">Направление *</label>
+                    <select class="form-select" id="category" name="category">
+                        <option value="Сайты под ключ">Сайты под ключ</option>
+                        <option value="Веб-приложения">Веб-приложения</option>
+                        <option value="Боты и скрипты">Боты и скрипты</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Описание задачи и решения *</label>
+                    <textarea class="form-control" id="description" name="description" rows="5" placeholder="Опишите функционал, архитектуру и результат работы..." required>{{ request.form.get('description', '') }}</textarea>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="tech_stack" class="form-label">Стек технологий</label>
+                        <input type="text" class="form-control font-monospace" id="tech_stack" name="tech_stack" placeholder="Python, Flask, SQLite, Bootstrap..." value="{{ request.form.get('tech_stack', '') }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="project_url" class="form-label">Ссылка на сайт или GitHub</label>
+                        <input type="url" class="form-control" id="project_url" name="project_url" placeholder="https://..." value="{{ request.form.get('project_url', '') }}">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="image" class="form-label">Скриншот / обложка проекта (PNG, JPG, WebP)</label>
+                    <input class="form-control" type="file" id="image" name="image" accept="image/*">
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4">Сохранить проект</button>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

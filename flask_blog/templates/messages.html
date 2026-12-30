@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Входящие заявки — Портфолио{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Входящие заявки ({{ messages|length }})</h1>
+
+{% if messages %}
+<div class="d-grid gap-3">
+    {% for msg in messages %}
+    <div class="bg-white p-4 rounded-4 shadow-sm border">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+                <h5 class="fw-bold mb-0">{{ msg['name'] }}</h5>
+                <span class="text-primary small">{{ msg['contact'] }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <small class="text-muted">{{ msg['created'][:16] }}</small>
+                <form action="{{ url_for('delete_message', id=msg['id']) }}" method="POST" onsubmit="return confirm('Удалить заявку?');">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Удалить</button>
+                </form>
+            </div>
+        </div>
+        <p class="mb-0 mt-3 text-secondary" style="white-space: pre-line;">{{ msg['message'] }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="bg-white p-5 rounded-4 border text-center text-muted">
+    Новых заявок пока нет.
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Обо мне и стек технологий — Портфолио разработчика{% endblock %}
+
+{% block content %}
+<div class="row g-5">
+    <div class="col-lg-7">
+        <div class="content-card rounded-4 shadow-sm border p-4 p-md-5 h-100">
+            <div class="d-flex flex-column flex-sm-row align-items-center gap-4 mb-4">
+                <img src="{{ url_for('static', filename='images/avatar.jpg') }}"
+                     onerror="this.src='https://placehold.co'"
+                     alt="Фото разработчика"
+                     class="avatar-img"
+                     style="width: 110px; height: 110px;">
+                <div class="text-center text-sm-start">
+                    <span class="badge bg-primary-subtle text-primary-emphasis mb-1 font-monospace">Fullstack Python Developer</span>
+                    <h1 class="h2 fw-bold mb-1">Обо мне</h1>
+                    <p class="text-muted mb-0">Программирование, разработка сайтов и веб-сервисов</p>
+                </div>
+            </div>
+
+            <p class="lead text-muted">
+                Занимаюсь созданием современных сайтов, веб-приложений и инструментов автоматизации на Python. Помогаю превратить идею в работающий цифровой продукт — от проектирования базы данных и серверной логики до адаптивного интерфейса и запуска на хостинге.
+            </p>
+            <p class="lh-lg">
+                В работе делаю упор на чистый поддерживаемый код, высокую скорость загрузки страниц и удобную панель управления, чтобы вы могли легко обновлять контент без помощи программиста.
+            </p>
+
+            <h4 class="fw-bold mt-4 mb-3">Мой стек технологий</h4>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100 border">
+                        <h6 class="fw-bold font-monospace text-primary">Backend</h6>
+                        <p class="small text-muted mb-0">Python, Flask, Django, REST API, SQLite, PostgreSQL</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100 border">
+                        <h6 class="fw-bold font-monospace text-primary">Frontend</h6>
+                        <p class="small text-muted mb-0">HTML5, CSS3, JavaScript, Bootstrap 5, адаптивная вёрстка</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100 border">
+                        <h6 class="fw-bold font-monospace text-primary">Инструменты</h6>
+                        <p class="small text-muted mb-0">Git, GitHub, PyCharm, Linux, деплой на Render / VPS</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top">
+                <h5 class="fw-bold mb-2">Прямые контакты</h5>
+                <div class="d-flex flex-wrap gap-3 small">
+                    <span><strong>GitHub:</strong> <a href="https://github.com" target="_blank" rel="noopener" class="text-decoration-none">https://github.com</a></span>
+                    <span><strong>Telegram:</strong> <a href="#" class="text-decoration-none">@your_username</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="content-card rounded-4 shadow-sm border p-4 p-md-5">
+            <h3 class="h4 fw-bold mb-2">Обсудить проект</h3>
+            <p class="text-muted small mb-4">Нужен сайт, веб-сервис или доработка существующего проекта? Напишите мне, и я свяжусь с вами.</p>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Ваше имя *</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Как к вам обращаться" required>
+                </div>
+                <div class="mb-3">
+                    <label for="contact" class="form-label">Telegram, телефон или Email *</label>
+                    <input type="text" class="form-control" id="contact" name="contact" placeholder="@username или mail@example.com" required>
+                </div>
+                <div class="mb-4">
+                    <label for="message" class="form-label">Задача *</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="Опишите, какой сайт или функционал нужно разработать..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

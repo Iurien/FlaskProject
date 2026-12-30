@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Портфолио разработчика{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #0b0f17;
+            color: #212529;
+            position: relative;
+        }
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .content-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+        }
+        .project-card {
+            background-color: rgba(255, 255, 255, 0.96);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 255, 136, 0.15);
+        }
+        .card-img-top { height: 200px; object-fit: cover; }
+        .placeholder-img {
+            height: 200px;
+            background: linear-gradient(135deg, #161b22, #0d1117);
+            color: #00ff88;
+            font-family: monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .avatar-img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #0d6efd;
+            box-shadow: 0 0 20px rgba(13, 110, 253, 0.35);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<canvas id="matrix-canvas"></canvas>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark bg-opacity-95 shadow-sm border-bottom border-secondary">
+    <div class="container">
+        <a class="navbar-brand fw-bold font-monospace" href="{{ url_for('index') }}">&lt;DevPortfolio /&gt;</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('index') }}">Проекты</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('about') }}">Обо мне и контакты</a>
+                </li>
+                {% if session.get('logged_in') %}
+                <li class="nav-item">
+                    <a class="nav-link text-warning" href="{{ url_for('messages') }}">Заявки</a>
+                </li>
+                {% endif %}
+            </ul>
+            {% if session.get('logged_in') %}
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('create') }}" class="btn btn-outline-light btn-sm">+ Добавить проект</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Выйти</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<main class="container my-5 flex-grow-1">
+    {% for message in get_flashed_messages() %}
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-dark text-secondary py-4 mt-auto border-top border-secondary">
+    <div class="container d-flex justify-content-between align-items-center">
+        <small>&copy; 2026 Портфолио разработчика. Программирование и создание сайтов.</small>
+        {% if not session.get('logged_in') %}
+            <a href="{{ url_for('login') }}" class="text-secondary text-decoration-none small">Вход для автора</a>
+        {% endif %}
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script>
+    const canvas = document.getElementById('matrix-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const chars = '01';
+    const fontSize = 16;
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = Array(columns).fill(1);
+
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(11, 15, 23, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#00ff88';
+        ctx.font = fontSize + 'px monospace';
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = chars.charAt(Math.floor(Math.random() * chars.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+
+    setInterval(drawMatrix, 50);
+</script>
+</body>
+</html>

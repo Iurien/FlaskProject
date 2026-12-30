@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+.idea/
+*.docx
+~$*
+flask_blog/static/uploads/*
+!flask_blog/static/uploads/.gitkeep
